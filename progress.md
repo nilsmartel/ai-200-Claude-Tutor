@@ -1,6 +1,6 @@
 # AI-200 Study Progress
 
-Last updated: 2026-07-20
+Last updated: 2026-07-31
 
 ---
 
@@ -16,11 +16,11 @@ Last updated: 2026-07-20
 
 ### 1.1 Container Hosting
 - [x] Azure Container Registry (ACR) — build, tag, geo-replicate
-- [~] App Service (containerized) — deploy from ACR, deployment slots
+- [x] App Service (containerized) — deploy from ACR, deployment slots
 - [x] ACR Tasks — automated image builds
 
 ### 1.2 Container Orchestration
-- [~] Azure Container Apps — revisions, KEDA, ingress, Dapr — Dapr sidecar building-blocks now [x], ingress still untested
+- [x] Azure Container Apps — revisions, KEDA, ingress, Dapr
 - [x] Azure Kubernetes Service (AKS) — manifests, node pools, troubleshooting
 - [x] AKS vs Container Apps — when to use which
 
@@ -30,20 +30,20 @@ Last updated: 2026-07-20
 
 ### 2.1 Azure Cosmos DB NoSQL
 - [~] SDK basics — CosmosClient, queries, partition keys
-- [~] Request Units (RUs) — cost model, indexing policies
+- [x] Request Units (RUs) — cost model, indexing policies, RU calc, 429/retry, manual vs autoscale vs scheduled scaling
 - [~] Consistency levels — Eventual through Strong; when to use each
-- [~] Vector search — VectorDistance(), indexing policy, RAG retrieval
+- [x] Vector search — VectorDistance() (SELECT+ORDER BY, twice; no alias reuse), FROM c iterator, TOP N, pre-filter WHERE, metric in index policy not query
 - [x] Change feed — processor pattern, lease container, scaling
 
 ### 2.2 PostgreSQL + pgvector
-- [~] Connecting — psycopg2/asyncpg, connection pooling
+- [x] Connecting — connection = forked backend process + hard max_connections; serverless scale-out exhaustion; in-process pool can't coordinate across instances; built-in PgBouncer (port 6432, pgbouncer.enabled), transaction mode for serverless + its session-state caveat
 - [~] Schema design — vector(N) column, metadata columns
 - [x] Indexing — IVFFlat vs HNSW, when to use each
 - [x] RAG with metadata filtering — filter-first query pattern
 - [x] Distance operators — `<=>`, `<#>`, `<->`
 
 ### 2.3 Azure Managed Redis
-- [~] Core ops — SET/GET, TTL, eviction policies
+- [x] Core ops — SET/GET, TTL, eviction policies (maxmemory-policy: allkeys/volatile × lru/lfu/random/ttl + noeviction; volatile-no-TTL≈noeviction gotcha; LFU protects hot set; volatile-* to shield no-expiry durable keys)
 - [x] Data structures — strings, hashes, lists, sorted sets
 - [~] Vector indexing — FLAT vs HNSW, FT.CREATE
 - [x] Semantic caching — when/why to cache LLM responses
@@ -54,14 +54,14 @@ Last updated: 2026-07-20
 ## Domain 3 — Connect & Consume Azure Services (20–25%)
 
 ### 3.1 Azure Service Bus
-- [~] Queues vs Topics/Subscriptions
-- [~] Dead-letter queue, message lock, sessions, prefetch
-- [ ] SDK pattern (Python)
+- [x] Queues vs Topics/Subscriptions
+- [x] Dead-letter queue, message lock, sessions, prefetch
+- [x] SDK pattern (Python)
 
 ### 3.2 Azure Event Grid
-- [~] Event source → topic → subscription → handler model
-- [ ] Filters, retry policy, dead-letter destination
-- [~] Event Grid vs Service Bus — when to use which
+- [x] Event source → topic → subscription → handler model — taught directly (zero baseline), not yet independently retrieved
+- [x] Filters, retry policy, dead-letter destination
+- [x] Event Grid vs Service Bus — when to use which
 
 ### 3.3 Azure Functions
 - [x] Triggers and bindings — HTTP, Timer, Service Bus, Cosmos DB, Blob
@@ -108,6 +108,9 @@ Last updated: 2026-07-20
 
 | Date | Topics Covered | Notes |
 |------|---------------|-------|
+| 2026-07-31 | **Domain 2 final cleanup — all four identified loose threads CLOSED.** (1) **Cosmos RU numbers exercise**: computed a real workload (point-read 1 RU/KB, write 5 RU/KB, query cost) to 750/1000 RU/s; 429 Too Many Requests + `x-ms-retry-after-ms` header + SDK auto-retry (default 9 attempts, respects server delay, then throws) as the under-provisioning signal; manual (flat, billed-in-full, steady load) vs autoscale (10%-of-max floor→can't-scale-to-zero, 1.5× premium, spiky/unknown load, sized max covers 20× spike) vs scheduled programmatic throughput bump (predictable-timing batch) — chose by workload *shape*; retry-storm/thundering-herd reasoning on sustained 20× overload derived independently. (2) **`VectorDistance()` syntax** (zero baseline → taught): `SELECT TOP N c.id, c.text, VectorDistance(c.embedding,@q) AS score FROM c WHERE c.category='docs' ORDER BY VectorDistance(...)` — FROM c iterator (never name container), TOP not LIMIT, ORDER BY not SORT BY, expression written **twice** (Cosmos won't reuse SELECT alias in ORDER BY), metric lives in vector index policy not query; pre-filter WHERE = same pattern as pgvector/Redis. (3) **pgvector connecting**: connection = forked backend process + hard `max_connections` (low on Burstable) vs Functions elastic horizontal scale-out → exhaustion (`too many clients already`); in-process `psycopg2.pool` can't coordinate across instances (200 instances × pool = worse); fix = built-in **PgBouncer** (port 6432, `pgbouncer.enabled`), **transaction mode** for serverless + its session-state caveat (SET/prepared-stmts/advisory-locks break; session mode doesn't). (4) **Redis eviction**: full `maxmemory-policy` catalog, allkeys vs volatile, LRU vs LFU (LFU protects hot set from scan), volatile-*-with-no-TTL≈noeviction trap, volatile-lfu to shield no-expiry durable keys on a shared instance. | **All 4 loose threads from the 07-30 "next" list closed.** Reasoning highlights: independently derived the retry-storm failure mode under sustained overload and correctly chose autoscale/scheduled-scaling by workload shape; nailed the Cosmos SQL query *structure* on first attempt despite claiming zero baseline (SQL instinct transferred cleanly); reasoned the in-process-pool-can't-coordinate-across-instances insight and both Redis decision scenarios (allkeys-lfu pure cache, volatile-lfu shared instance) unprompted and fast. Corrected: write-RU and query-count arithmetic slips (fixed on redo); the "autoscale caps at 10×" misconception (10× is floor-to-ceiling ratio, not an absolute cap — you size the max); zero prior pooling/connection-cost model (taught). Remaining anywhere on the board: two Cosmos 2.1 items still `[~]` from 07-16 (**SDK basics** — CosmosClient/partition keys; **Consistency levels**) that just need a fresh retrieval pass to promote, plus Redis **vector-indexing FT.CREATE/FT.SEARCH syntax** deliberately deprioritized by user (concepts solid). **Next: a mixed retrieval/mock-exam pass — promote the two Cosmos [~] items and interleave across all 4 domains under exam-like conditions.** |
+| 2026-07-30 | **Domain 3 fully closed.** Event Grid filters (basic `subjectBeginsWith`/`subjectEndsWith` are literal strings NOT globs → corrected the `*` wildcard misconception; AND'd both to match `incoming/` + `.pdf`; advanced filters reach into nested `data.*` like `contentType`, more robust than user-controlled filename), retry policy (exponential backoff to hourly-cap, `maxDeliveryAttempts` default 30 + `eventTimeToLive` default 24h as two independent kill switches), dead-letter destination (Storage **blob** container not a queue, ~5-min lag after give-up, needs write RBAC or silently fails → data loss), Event-Grid-is-push-so-events-drop-at-TTL vs Service-Bus-pull-buffer-for-a-2AM-batch-Function retrieval. Managed identity / RBAC recap (system- vs user-assigned, `DefaultAzureCredential`, role assignment = identity+role+scope, Officer-vs-User least privilege, control-plane-vs-data-plane — tied dead-letter failure to a missing `Storage Blob Data Contributor` data-plane assignment). **Service Bus Python SDK**: `ServiceBusClient` via managed identity, sender/receiver `with`-block AMQP lifecycle, PEEK_LOCK vs RECEIVE_AND_DELETE (at-least-once vs at-most-once), the four settlement calls (complete/abandon/dead_letter/defer), lock-expiry-mid-90s-LLM-call → `MessageLockLostError` on complete + duplicate redelivery → idempotency, `AutoLockRenewer` (liveness-based renewal, fast crash recovery vs static-long-lock hostage problem), session receiver (`NEXT_AVAILABLE_SESSION`, whole-session lock, `set_state`/`get_state`), closing debug roleplay (RECEIVE_AND_DELETE vanishing messages + settle-throws-ValueError + no-settlement-`continue` → 10 wasteful redeliveries then auto-DLQ at MaxDeliveryCount). | **All of Domain 3 now closed — only Domain 2's small loose threads remain in the entire exam.** Reasoning highlights: independently landed the push-vs-pull rationale for choosing Service Bus over Event Grid for the nightly Function, and connected the lock-expiry/duplicate-processing/idempotency chain straight back to the 07-28 prefetch reasoning unprompted; correctly diagnosed 2 of 3 in the closing SDK debug roleplay (RECEIVE_AND_DELETE vanishing + the auto-DLQ-via-MaxDeliveryCount end state), reasoned crash-recovery liveness for AutoLockRenewer cleanly. Misconceptions corrected: Event Grid subject filters are literal not globs; Event Grid events DO have a 24h TTL and ARE dropped (not held forever); `AutoLockRenewer` renews the lock (doesn't abort long jobs); settling in RECEIVE_AND_DELETE mode throws. Vocab-level slips only (`MessageLockLostError` name, didn't know settle-throws-in-RAD) — conceptual reasoning strong and fast throughout. **Next: Domain 2 cleanup — the last work anywhere on the board: Cosmos RU numbers exercise, `VectorDistance()` query syntax written out, pgvector connection pooling, Redis eviction policies (`maxmemory-policy`). Finishing these completes the whole exam.** |
+| 2026-07-28 | **Domain 1 closed out**: App Service deployment slots (staging slot + traffic-routing % as the mechanism, warm-up/auto-swap-with-health-check to avoid routing to a cold container), Container Apps ingress (external vs internal, private-IP/DNS-scoped-to-environment vs publicly resolvable, external is a superset of internal reachability). **Domain 3 — Service Bus core model**: DLQ's three triggers (explicit app code, exceeding MaxDeliveryCount via repeated lock-timeout/abandon, TTL expiration), Queues (single consumer group) vs Topics+Subscriptions (topic is publish-only, each subscription is an independently-filterable queue-like fan-out target; SQL/correlation filters), Sessions (SessionId-scoped strict ordering + exclusive per-session lock, parallel across different sessions, guarantee lost if SessionId omitted/inconsistent), Prefetch (throughput vs lock-expiration-before-processing risk, redelivery to a second worker + lock-lost exception on the original worker + duplicate-processing/idempotency risk on slow work like LLM calls), pub/sub vs push/pull as orthogonal axes (Service Bus = pub/sub + pull, Event Grid = pub/sub + push), Event Grid vs Service Bus decision framework and why the Blob→EventGrid→ServiceBus→Function pipeline uses both (event-driven trigger + load-leveling buffer). Event Grid's own event/topic/subscription model was taught directly (zero real-world baseline — user's "Event Grid experience" turned out to actually be Service Bus). | **Domain 1 fully closed.** Big Domain 3 session — went from mostly-open to only two gaps left: SDK pattern (Python) and Event Grid filters/retry/DLQ destination. Reasoning highlights: derived load-leveling/backpressure rationale independently after one nudge, self-corrected the "topics = queues, just renamed" misconception into "subscription is a queue, topic is a fan-out publisher" unprompted, and generalized pub/sub-vs-push/pull into a clean two-axis model after a single guiding question. Needed light hints only on vocabulary (deployment slot traffic-routing name, MaxDeliveryCount) — conceptual reasoning was consistently strong and fast throughout, noticeably quicker pace than earlier domains. Next: Event Grid filters/retry policy/DLQ destination, then Service Bus SDK pattern (Python) to fully close Domain 3 — after that only Domain 2's small loose threads (Cosmos RU numbers exercise, VectorDistance() syntax, pgvector connection pooling) remain anywhere in the whole exam. |
 | 2026-07-22 | Dapr sidecar model retrieval: HTTP (localhost:3500) + gRPC (localhost:50001) transport, sidecar-as-second-container in the same Container Apps replica, building-block APIs (state, pub/sub, service invocation) as a fixed generic interface with the concrete backend swapped via component YAML, app-id-based service invocation vs hardcoded URLs. | Quick standalone follow-up session closing the 07-21 Dapr gap. User correctly retrieved the core insight unprompted (component YAML is the *only* thing that changes between local-Redis-dev and Cosmos-backed-prod, app code never touches the Cosmos/Redis SDK) — genuine new-context retrieval, not just recall. Dapr building blocks now [x]. Remaining Domain 1 gaps: Container Apps ingress (internal/external), App Service deployment slots retrieval. |
 | 2026-07-07 | RAG end-to-end flow, embeddings as semantic vectors, similarity search, vector DB structure (text + vector + metadata), semantic caching, Event Grid vs Service Bus, event-driven AI pipeline (Blob → Event Grid → ASB → Function → Cosmos DB) | AWS/GCP exp, comfortable with AI terminology. Event Grid clicked. Next: Azure Functions triggers & bindings. |
 | 2026-07-08 | Azure Functions triggers & bindings (all major trigger types, input/output bindings, when to use SDK instead), hosting plans (Consumption vs Premium vs Dedicated, cold start tradeoff), Cosmos DB change feed trigger in AI pipelines | Good intuition on cold starts and plan selection. Connected change feed → trigger → embedding pipeline independently. Next: Functions configuration (local.settings.json, Key Vault refs). |
@@ -124,14 +127,15 @@ _Topics that came up but need more practice — added during sessions._
 
 - Key Vault network firewall rules blocking a correctly-permissioned managed identity — mentioned as a bonus edge case (2026-07-10), not tested.
 - Cosmos DB data-plane RBAC syntax (`az cosmosdb sql role assignment create`) — concept solid, exact CLI/role GUIDs not tested (2026-07-10).
-- Cosmos DB RU cost model — got the indexing-driven write-cost story, but only did one scenario; worth another pass with a concrete numbers exercise (2026-07-16).
-- Cosmos DB vector search — VectorDistance() query syntax itself was never actually written out, only discussed conceptually (2026-07-16).
-- pgvector "Connecting" — psycopg2/asyncpg connection pooling specifics never directly tested this session, only general Postgres background assumed (2026-07-16).
-- Redis eviction policies — `maxmemory-policy` (noeviction, allkeys-lru, volatile-ttl, etc.) and how they interact with TTL/caching; conceptually adjacent to caching but not covered (2026-07-20).
-- Redis eviction policies (`maxmemory-policy`) — still not covered at all (2026-07-20, 2026-07-21).
+- Cosmos DB RU cost model — **closed 2026-07-31**: concrete numbers exercise (750/1000 RU/s), 429 + retry, manual/autoscale/scheduled scaling by workload shape.
+- Cosmos DB vector search — **closed 2026-07-31**: full `VectorDistance()` query written out (SELECT+ORDER BY twice, FROM c, TOP N, pre-filter, metric-in-index-policy).
+- pgvector "Connecting" — **closed 2026-07-31**: connection-cost model, serverless exhaustion, in-process pool limitation, built-in PgBouncer transaction mode + session-state caveat.
+- Redis eviction policies (`maxmemory-policy`) — **closed 2026-07-31**: full catalog, allkeys/volatile × lru/lfu/random/ttl, volatile-no-TTL trap, volatile-lfu to protect durable keys.
 - Redis `FT.SEARCH` KNN query syntax — skipped by user request (2026-07-21, "Redis syntax is crazy bad"); low priority to force, concepts are solid.
 - KEDA scaling sources/scalers (queue depth, cron, HTTP, custom) — user explicitly requested a refresher on the range of event sources KEDA supports (2026-07-21); architecture ("what KEDA is / why it exists") clicked solidly, this is just the catalog of scalers.
 - Dapr building blocks — **closed 2026-07-22**: retrieved correctly (component YAML swap = only thing that changes between local-Redis and Cosmos-backed environments, app code stays on the generic Dapr API).
-- App Service (containerized) deployment slots / ACR webhook continuous deployment — taught via analogy to Container Apps revisions, never retrieved (2026-07-21).
-- Container Apps ingress (internal vs external, custom domains) — mentioned in passing, never directly tested (2026-07-21).
+- App Service deployment slots — **closed 2026-07-28**: retrieved correctly (staging slot + traffic-routing %, warm-up/auto-swap health check reasoning). ACR webhook continuous deployment specifically still untested.
+- Container Apps ingress — **closed 2026-07-28**: retrieved correctly (external vs internal, private-IP/DNS scope). Custom domains specifically still untested.
+- Event Grid filters, retry policy, dead-letter destination — **closed 2026-07-30**: literal-not-glob subject filters, advanced filters on `data.*`, retry backoff + two kill switches, blob DLQ destination + RBAC gotcha, push-drops-at-TTL retrieval. Advanced-filter *operator catalog* (StringIn/NumberGreaterThan/etc.) shown by example only, not drilled.
+- Service Bus SDK pattern (Python) — **closed 2026-07-30**: full settlement model, both receive modes, lock lifecycle + `AutoLockRenewer`, session receiver, closing debug roleplay. Solid.
 
