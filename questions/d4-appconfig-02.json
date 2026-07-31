@@ -1,0 +1,26 @@
+{
+  "scenario_description": "You want to expose a new experimental summarization feature to a small canary group and be able to turn it off instantly if it misbehaves, without shipping a new build.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which statements about App Configuration feature flags are correct?",
+        "options": [
+          "A feature can be toggled on or off without redeploying the app",
+          "The application evaluates the flag at runtime using the FeatureManager SDK",
+          "Feature flags are the recommended place to store connection secrets",
+          "Changing a flag requires rebuilding and republishing the container image"
+        ],
+        "correct_answers": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "app-configuration",
+    "feature-flags",
+    "difficulty-easy"
+  ]
+}

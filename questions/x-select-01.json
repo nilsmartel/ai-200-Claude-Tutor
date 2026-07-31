@@ -1,0 +1,55 @@
+{
+  "scenario_description": "You are selecting a vector store for three different AI features in the same product. Each has a distinct latency and query profile, and you want to match each to the most appropriate Azure data service.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Feature A is a semantic cache that must return in under 5 ms for a small, hot set of recently generated LLM responses. Which store is the best fit?",
+        "options": [
+          "Azure Managed Redis with a vector index",
+          "Azure Cosmos DB for NoSQL with vector indexing",
+          "Azure Database for PostgreSQL with pgvector (HNSW)",
+          "Azure Blob Storage"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Feature B must combine complex SQL metadata filters with vector similarity ranking in a single query. Which store is the best fit?",
+        "options": [
+          "Azure Database for PostgreSQL with pgvector",
+          "Azure Managed Redis",
+          "Azure Table Storage",
+          "Azure Cosmos DB change feed"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Feature C ingests documents continuously and needs a document data model plus a change feed to trigger downstream enrichment, alongside vector search. Which store is the best fit?",
+        "options": [
+          "Azure Cosmos DB for NoSQL",
+          "Azure Managed Redis",
+          "Azure Database for PostgreSQL with pgvector",
+          "Azure Kubernetes Service"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "redis",
+    "cosmos-db",
+    "pgvector",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

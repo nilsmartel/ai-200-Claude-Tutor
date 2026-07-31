@@ -1,0 +1,28 @@
+{
+  "scenario_description": "Your application caches database rows in Azure Managed Redis, and users are occasionally seeing stale data after updates.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which are valid cache-invalidation strategies for keeping the Redis cache consistent with the source of truth? Select all that apply.",
+        "options": [
+          "Explicitly DEL the affected key(s) when the underlying record is written or updated",
+          "Set a TTL (e.g. EX) so entries expire and are naturally refreshed",
+          "Use pub/sub notifications so subscribers invalidate their cached copies on change",
+          "Set the eviction policy to noeviction so keys can never become stale",
+          "Increase maxmemory so old values are guaranteed to stay fresh"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "consistency-levels",
+    "difficulty-medium"
+  ]
+}

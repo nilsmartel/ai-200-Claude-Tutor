@@ -1,0 +1,48 @@
+{
+  "scenario_description": "A containerized AI app runs on Azure with a system-assigned managed identity. It must pull its image from Azure Container Registry, read secrets from Key Vault, read and write Cosmos DB, and send messages to Service Bus. Non-secret configuration is centralized in App Configuration, with Key Vault references bridging to the secrets. The team is applying the secure-by-default pattern.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which of the following are correct elements of this secure-by-default design?",
+        "options": [
+          "Assign the app's managed identity the 'Key Vault Secrets User' role so it can read secret values",
+          "Store the Cosmos DB primary key in App Settings as plaintext for convenience",
+          "Use App Configuration for non-secret config and Key Vault references to bridge to the actual secrets",
+          "Grant the managed identity the 'AcrPull' role to pull images instead of enabling the ACR admin account",
+          "Embed a Service Bus SAS connection string directly in the application code",
+          "The Key Vault reference syntax @Microsoft.KeyVault(SecretUri=...) requires the app's managed identity to have the Secrets User role"
+        ],
+        "correct_answers": [
+          0,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which built-in Key Vault RBAC role lets the app read secret values without allowing it to create, update, or delete secrets?",
+        "options": [
+          "Key Vault Secrets User",
+          "Key Vault Secrets Officer",
+          "Key Vault Administrator",
+          "Reader"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "managed-identity",
+    "key-vault",
+    "app-configuration",
+    "cosmos-db",
+    "service-bus",
+    "security",
+    "difficulty-hard"
+  ]
+}

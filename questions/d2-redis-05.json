@@ -1,0 +1,26 @@
+{
+  "scenario_description": "You are adding vector search to Azure Managed Redis. The dataset is small and you need exact nearest-neighbor results while you prototype.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "When you define the VECTOR field with FT.CREATE, which algorithm gives exact (brute-force) nearest-neighbor search suited to a small dataset?",
+        "options": [
+          "FLAT",
+          "HNSW",
+          "IVFFlat",
+          "LRU"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "vector-search",
+    "indexing",
+    "difficulty-medium"
+  ]
+}

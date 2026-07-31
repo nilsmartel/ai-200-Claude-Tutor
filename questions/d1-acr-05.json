@@ -1,0 +1,24 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Your application is deployed to clusters in West Europe, East US, and Southeast Asia, and image pulls from a single-region registry are slow for far-away regions. Which ACR feature reduces pull latency by serving images from a registry replica in each region?",
+        "options": [
+          "Geo-replication",
+          "ACR Tasks",
+          "Deployment slots",
+          "Content trust"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "acr",
+    "difficulty-easy"
+  ]
+}

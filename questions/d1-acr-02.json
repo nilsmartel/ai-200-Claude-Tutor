@@ -1,0 +1,28 @@
+{
+  "scenario_description": "Your production workload pulls images from Azure Container Registry. A security review flags that the registry's admin account is enabled and its credentials are hard-coded in a deployment pipeline.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which practices should you adopt to secure image pulls from ACR in production? (Select all that apply.)",
+        "options": [
+          "Authenticate to ACR using a managed identity assigned to the consuming service",
+          "Grant the identity the AcrPull role via Azure RBAC",
+          "Disable the registry admin account",
+          "Embed the admin username and password in each container image"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "acr",
+    "managed-identity",
+    "security",
+    "difficulty-medium"
+  ]
+}

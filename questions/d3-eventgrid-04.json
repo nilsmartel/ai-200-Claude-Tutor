@@ -1,0 +1,43 @@
+{
+  "scenario_description": "An Event Grid subscription delivers to a webhook handler that has been returning 500 errors for the last hour, and some events are being lost.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "How does Event Grid handle failed deliveries, and how can you stop losing undeliverable events?",
+        "options": [
+          "It retries with exponential backoff up to the max delivery count, and you should configure a dead-letter destination (a Storage blob) to capture events that still fail",
+          "It immediately discards any event whose first delivery fails",
+          "It moves failed events into a Service Bus session queue automatically",
+          "It blocks the source from publishing new events until the handler recovers"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "OrderingTask": {
+        "question_text": "Order what happens to a single Event Grid event when its handler is temporarily failing.",
+        "options": [
+          "Event Grid retries delivery using exponential backoff",
+          "Event Grid attempts initial delivery to the handler",
+          "The event is written to the dead-letter blob destination",
+          "Retries are exhausted at the configured max delivery count / TTL"
+        ],
+        "correct_order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "event-grid",
+    "dead-letter-queue",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

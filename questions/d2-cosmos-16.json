@@ -1,0 +1,40 @@
+{
+  "scenario_description": "Your team is choosing a vector store for an AI feature. The data is document-model (semi-structured JSON), you need to react to inserts/updates in near-real-time to trigger an embedding pipeline, and you want vector search co-located with that operational data.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which store best fits a document model plus change feed plus co-located vector search?",
+        "options": [
+          "Azure Cosmos DB for NoSQL",
+          "Azure Managed Redis, because it offers the lowest possible latency",
+          "Azure Database for PostgreSQL with pgvector, because it is the only option that supports vectors",
+          "Azure Blob Storage, because it scales to large document volumes"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "For which scenario would Azure Managed Redis be the better vector store choice over Cosmos DB?",
+        "options": [
+          "Ultra-low latency (sub-5ms) semantic caching of LLM responses on a small-to-medium dataset",
+          "Rich SQL metadata filtering combined with vector search",
+          "Reacting to document changes with a built-in change feed",
+          "Storing multi-modal document data alongside vectors for years of retention"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "vector-search",
+    "cost-optimization",
+    "difficulty-hard"
+  ]
+}

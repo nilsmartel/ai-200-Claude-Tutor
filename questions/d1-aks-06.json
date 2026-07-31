@@ -1,0 +1,28 @@
+{
+  "scenario_description": "A service exposed through AKS is returning connection errors, and you need to investigate both the cluster-wide telemetry and the specific pod to isolate the fault along the Service to Pod to Container path.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which tools and commands are appropriate for monitoring and troubleshooting this AKS workload? (Select all that apply.)",
+        "options": [
+          "Container Insights for aggregated cluster and container metrics and logs",
+          "kubectl describe to inspect the pod's events, conditions, and endpoints",
+          "kubectl logs to read the container's stdout/stderr",
+          "kubectl exec to run diagnostic commands inside the running container"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "aks",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

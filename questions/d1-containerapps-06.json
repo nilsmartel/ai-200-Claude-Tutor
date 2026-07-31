@@ -1,0 +1,27 @@
+{
+  "scenario_description": "You have several microservices running as Container Apps that need to call each other by name and publish/subscribe to events without each service hard-coding another's address or a specific message broker SDK.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which Dapr building blocks address these needs? (Select all that apply.)",
+        "options": [
+          "Service invocation for name-based service-to-service calls",
+          "Publish/subscribe messaging for event-driven communication",
+          "State management for storing and retrieving key/value state",
+          "A Dockerfile linter that validates image layers"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "dapr",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "scenario_description": "Messages are intermittently landing in the dead-letter queue of a Service Bus queue that feeds your AI enrichment pipeline. The processing function throws on a subset of malformed payloads.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the most likely reason these messages ended up in the dead-letter queue?",
+        "options": [
+          "They exceeded the max delivery count after repeatedly failing processing (poison messages)",
+          "The queue ran out of storage and overflowed into the DLQ",
+          "The sender explicitly routed them to the DLQ instead of the main queue",
+          "The subscription filter did not match, so they were dead-lettered"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which conditions can cause a message to be moved to the Service Bus dead-letter queue?",
+        "options": [
+          "The message exceeds the max delivery count after repeated failed processing",
+          "The message time-to-live (TTL) expires before it is consumed",
+          "The receiver successfully calls complete_message() on the message",
+          "A subscription filter action or evaluation error dead-letters it"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "service-bus",
+    "dead-letter-queue",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

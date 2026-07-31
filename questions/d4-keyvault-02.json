@@ -1,0 +1,26 @@
+{
+  "scenario_description": "You are writing Python that must read the secret 'my-api-key' from https://myvault.vault.azure.net/ using passwordless authentication, so the code works both locally (developer sign-in) and in production (managed identity).",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "You construct DefaultAzureCredential() and pass it to a client to fetch the secret. Which client class do you instantiate?",
+        "options": [
+          "SecretClient",
+          "KeyClient",
+          "CertificateClient",
+          "BlobServiceClient"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "key-vault",
+    "managed-identity",
+    "security",
+    "difficulty-easy"
+  ]
+}

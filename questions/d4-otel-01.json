@@ -1,0 +1,42 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What are the three pillars of observability that OpenTelemetry produces?",
+        "options": [
+          "Traces",
+          "Metrics",
+          "Logs",
+          "Alerts",
+          "Dashboards"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "In OpenTelemetry, what is a trace composed of?",
+        "options": [
+          "Spans linked by parent-child relationships that represent units of work",
+          "A single flat log line per request",
+          "A histogram bucket of latencies",
+          "A set of feature flags evaluated during the request"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "opentelemetry",
+    "distributed-tracing",
+    "difficulty-easy"
+  ]
+}

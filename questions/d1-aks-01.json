@@ -1,0 +1,27 @@
+{
+  "scenario_description": "You are deploying a web application to AKS using manifest files. Traffic must reach a set of identical pods, and external HTTP routing with host/path rules must send requests to the right service.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which Kubernetes object kinds would you typically define in the manifests for this deployment? (Select all that apply.)",
+        "options": [
+          "Deployment, to manage the desired replica count of the pods",
+          "Service, to give the pods a stable network endpoint",
+          "Ingress, to route external HTTP traffic based on host and path",
+          "Webhook, to build the container image inside the cluster"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "aks",
+    "deployment",
+    "difficulty-easy"
+  ]
+}

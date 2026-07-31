@@ -1,0 +1,42 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Your embeddings are normalized and you want to rank documents by cosine similarity in an ORDER BY ... LIMIT k query. Which pgvector distance operator should you use?",
+        "options": [
+          "<=>",
+          "<->",
+          "<#>",
+          "@>"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Match pgvector's distance operators to what they compute. Select every correct statement.",
+        "options": [
+          "<=> computes cosine distance",
+          "<-> computes L2 (Euclidean) distance",
+          "<#> computes negative inner product",
+          "<=> computes L2 (Euclidean) distance",
+          "<#> computes cosine distance"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

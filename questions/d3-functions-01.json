@@ -1,0 +1,44 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "In Azure Functions, what is the defining difference between a trigger and a binding?",
+        "options": [
+          "A trigger is what causes the function to run; bindings connect the function to input/output data sources declaratively",
+          "A trigger writes output data; a binding starts the function",
+          "Every function can have many triggers but only one binding",
+          "Triggers and bindings are the same thing with different names"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which of the following are valid Azure Functions trigger types?",
+        "options": [
+          "HTTP trigger",
+          "Timer trigger",
+          "Service Bus trigger",
+          "Cosmos DB change feed trigger",
+          "Blob Storage trigger"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "azure-functions",
+    "triggers-bindings",
+    "difficulty-easy"
+  ]
+}

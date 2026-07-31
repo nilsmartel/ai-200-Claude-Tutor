@@ -1,0 +1,40 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which KQL operators perform aggregation or time-bucketing, as opposed to filtering individual rows?",
+        "options": [
+          "summarize",
+          "bin",
+          "where",
+          "project"
+        ],
+        "correct_answers": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "In Application Insights, which table holds HTTP request telemetry (URL, result code, duration)?",
+        "options": [
+          "requests",
+          "traces",
+          "exceptions",
+          "customMetrics"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "kql",
+    "troubleshooting",
+    "difficulty-easy"
+  ]
+}

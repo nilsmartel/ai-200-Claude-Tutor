@@ -1,0 +1,30 @@
+{
+  "scenario_description": "To cut Azure OpenAI cost and latency, you add a semantic cache in Azure Managed Redis so that queries with the same meaning as an earlier one reuse the stored LLM response instead of calling the model again.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of a semantic-cache lookup for an incoming query.",
+        "options": [
+          "Embed the incoming query into a vector",
+          "Run a vector similarity search over cached query embeddings in Redis",
+          "On a close-enough match, return the cached LLM response and skip the model call",
+          "On a miss, call Azure OpenAI, then store the response keyed by the query embedding"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "rag",
+    "azure-openai",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

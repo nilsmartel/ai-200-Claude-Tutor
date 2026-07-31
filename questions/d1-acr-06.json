@@ -1,0 +1,43 @@
+{
+  "scenario_description": "You push a new image tag to Azure Container Registry and want your containerized App Service to pull and run it automatically, with no manual step.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which mechanism causes App Service to pull the updated image right after the push to ACR?",
+        "options": [
+          "With continuous deployment enabled, ACR fires a webhook on push that notifies App Service to pull the new image",
+          "App Service polls the registry every 60 seconds by default",
+          "ACR Tasks pushes the image straight into the running App Service",
+          "The image is redeployed only on the next App Service restart"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of an ACR-webhook continuous-deployment flow to a containerized App Service.",
+        "options": [
+          "ACR fires the configured webhook to the App Service CD endpoint",
+          "A new image tag is pushed to ACR",
+          "App Service pulls the updated image and restarts the container",
+          "Continuous deployment is enabled on the App Service, registering a webhook in ACR"
+        ],
+        "correct_order": [
+          3,
+          1,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "acr",
+    "app-service",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

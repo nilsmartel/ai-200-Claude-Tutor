@@ -1,0 +1,29 @@
+{
+  "scenario_description": "A Function App must read a database password from Key Vault without storing any secret or connection string in its configuration.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which steps together implement the secure pattern for pulling the secret?",
+        "options": [
+          "Enable a managed identity on the Function App",
+          "Add a Key Vault reference in App Settings using @Microsoft.KeyVault(SecretUri=...)",
+          "Grant the managed identity the Key Vault Secrets User role",
+          "Paste the secret value directly into local.settings.json and deploy it"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "azure-functions",
+    "key-vault",
+    "managed-identity",
+    "security",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scenario_description": "A function must run whenever new documents are written to a Cosmos DB container, then write an enriched result to a Storage queue without you writing any queue SDK code.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which combination correctly implements this?",
+        "options": [
+          "A Cosmos DB change feed trigger plus a Queue Storage output binding",
+          "A Queue Storage trigger plus a Cosmos DB output binding",
+          "An HTTP trigger plus a Timer output binding",
+          "A Blob trigger plus a Service Bus input binding"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "azure-functions",
+    "triggers-bindings",
+    "difficulty-medium"
+  ]
+}

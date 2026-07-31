@@ -1,0 +1,28 @@
+{
+  "scenario_description": "New product documents are inserted into a Cosmos DB for NoSQL container throughout the day. You need each new or updated document to be automatically embedded and synced to a search index in near-real-time, without polling.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which use cases are a natural fit for the Cosmos DB change feed? (Select all that apply.)",
+        "options": [
+          "Triggering downstream enrichment such as generating embeddings for newly written documents",
+          "Syncing new and updated items to an external search index",
+          "Kicking off an AI processing pipeline when items change",
+          "Enforcing Strong consistency on reads across all regions"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "change-feed",
+    "triggers-bindings",
+    "difficulty-medium"
+  ]
+}

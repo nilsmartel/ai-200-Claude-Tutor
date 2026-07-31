@@ -1,0 +1,27 @@
+{
+  "scenario_description": "Your Function's managed identity holds the Key Vault Secrets User role and worked yesterday. After a security-hardening change, get_secret() now fails with 403 Forbidden.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "The RBAC role assignment is unchanged and correct. What is the most likely cause of the new 403?",
+        "options": [
+          "Key Vault's firewall now denies public network access and the Function's traffic isn't reaching it via an allowed network (private endpoint, VNet rule, or the trusted-Microsoft-services exception)",
+          "The identity needs Key Vault Secrets Officer instead of Secrets User to read a secret",
+          "Managed identities cannot read secrets; only app registrations with a client secret can",
+          "Key Vault references stopped supporting RBAC and require access policies"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "key-vault",
+    "managed-identity",
+    "security",
+    "troubleshooting",
+    "difficulty-hard"
+  ]
+}

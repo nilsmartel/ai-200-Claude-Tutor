@@ -1,0 +1,40 @@
+{
+  "scenario_description": "Your app authenticates to Cosmos DB for NoSQL with DefaultAzureCredential. You assigned the identity the Contributor role on the account, but reads and writes of documents still fail with a forbidden error.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Why does the identity still fail to read documents despite having Contributor on the Cosmos DB account?",
+        "options": [
+          "Contributor is a control-plane (management) role; data access requires a Cosmos DB data-plane role such as Cosmos DB Built-in Data Contributor",
+          "It needs the Owner role instead of Contributor",
+          "Cosmos DB for NoSQL does not support managed identity for data access",
+          "The account's admin key must be enabled for RBAC to work"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which built-in role grants read-only access to Cosmos DB for NoSQL data-plane operations?",
+        "options": [
+          "Cosmos DB Built-in Data Reader",
+          "Cosmos DB Built-in Data Contributor",
+          "Reader",
+          "Storage Blob Data Reader"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "managed-identity",
+    "security",
+    "difficulty-hard"
+  ]
+}

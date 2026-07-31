@@ -1,0 +1,54 @@
+{
+  "scenario_description": "You are choosing the messaging and serverless compute building blocks for an AI ingestion platform. Different parts of the system have different delivery and scaling requirements.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "One stage needs decoupled asynchronous processing with guaranteed at-least-once delivery and automatic dead-lettering of poison messages that exceed the max delivery count. Which service fits best?",
+        "options": [
+          "Azure Service Bus queue",
+          "Azure Event Grid",
+          "Azure Managed Redis pub/sub",
+          "Azure Storage queue with dead-lettering disabled"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "You need serverless compute for a short-lived, event-driven embedding function that should scale to zero yet minimize cold start. Which choice is best?",
+        "options": [
+          "Azure Functions on a Flex Consumption plan",
+          "Azure Kubernetes Service with a fixed node pool",
+          "Azure App Service on a Dedicated plan",
+          "A permanently running virtual machine"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "A long-running HTTP API must scale to zero and autoscale on Service Bus queue depth via KEDA, without you managing Kubernetes yourself. Which service fits best?",
+        "options": [
+          "Azure Container Apps",
+          "Azure Kubernetes Service",
+          "Azure Functions on a Consumption plan",
+          "Azure App Service on a Dedicated plan"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "service-bus",
+    "azure-functions",
+    "autoscaling",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scenario_description": "A user asks your RAG assistant a question. You have already generated an embedding of the question and your document chunks (with embeddings) live in a vector-indexed Cosmos DB for NoSQL container.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which query pattern retrieves the top-k most semantically similar chunks to feed the LLM as context?",
+        "options": [
+          "SELECT TOP 5 c.text, VectorDistance(c.embedding, @queryVector) AS score FROM c ORDER BY VectorDistance(c.embedding, @queryVector)",
+          "SELECT TOP 5 c.text FROM c ORDER BY c._ts DESC",
+          "SELECT c.text FROM c WHERE c.embedding = @queryVector",
+          "SELECT TOP 5 c.text FROM c ORDER BY RAND()"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "vector-search",
+    "rag",
+    "difficulty-medium"
+  ]
+}

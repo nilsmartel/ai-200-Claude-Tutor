@@ -1,0 +1,29 @@
+{
+  "scenario_description": "An architect is choosing a vector store for several Azure AI workloads and wants to match each requirement to the right service among Azure Managed Redis, Azure Cosmos DB for NoSQL, and Azure Database for PostgreSQL with pgvector.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which service-to-requirement pairings are correct? Select all that apply.",
+        "options": [
+          "Ultra-low latency (<5 ms) semantic cache over a small-to-medium dataset -> Azure Managed Redis",
+          "Complex SQL with rich metadata filters combined with vector search -> Azure Database for PostgreSQL with pgvector",
+          "Document/multi-modal model with a change feed plus vectors -> Azure Cosmos DB for NoSQL",
+          "Complex SQL joins and relational metadata filtering on vectors -> Azure Managed Redis",
+          "Sub-5 ms semantic caching of LLM responses -> Azure Cosmos DB for NoSQL"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "pgvector",
+    "vector-search",
+    "difficulty-hard"
+  ]
+}

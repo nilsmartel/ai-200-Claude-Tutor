@@ -1,0 +1,42 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "In Cosmos DB's Request Unit (RU) cost model, which operation is generally the cheapest per invocation?",
+        "options": [
+          "A point read of a single item by id and partition key",
+          "A cross-partition query with a large result set",
+          "An insert of a large document",
+          "A query that scans and orders many items"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which techniques help reduce the RU cost of a Cosmos DB workload? (Select all that apply.)",
+        "options": [
+          "Exclude paths that are never filtered on from the indexing policy",
+          "Prefer point reads over queries when you already know the id and partition key",
+          "Index every path in every document to speed up all possible queries",
+          "Choose a partition key that spreads requests evenly to avoid hot partitions"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "request-units",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

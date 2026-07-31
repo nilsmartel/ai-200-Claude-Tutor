@@ -1,0 +1,25 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which consistency level is the default in Cosmos DB and is usually the right choice for AI applications where a client should read its own writes within a session?",
+        "options": [
+          "Eventual",
+          "Session",
+          "Strong",
+          "Consistent Prefix"
+        ],
+        "correct_answers": [
+          1
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "consistency-levels",
+    "difficulty-easy"
+  ]
+}

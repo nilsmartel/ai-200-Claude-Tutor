@@ -1,0 +1,39 @@
+{
+  "scenario_description": "Your RAG chat app writes a user's uploaded document to Cosmos DB, and immediately afterward the same user's next request must be able to retrieve that document. Reads and writes flow through the same client session. You want to avoid the latency and throughput cost of the strongest guarantee if you don't need it.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which consistency level best fits this 'read your own writes within a session' requirement at the lowest cost?",
+        "options": [
+          "Eventual",
+          "Session",
+          "Strong",
+          "Consistent Prefix"
+        ],
+        "correct_answers": [
+          1
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "The team later needs a global guarantee that every reader, everywhere, always sees the most recent committed write (linearizability). Which level provides this, and what is the main tradeoff?",
+        "options": [
+          "Strong consistency; it guarantees linearizable reads globally but adds write latency and reduces availability/throughput",
+          "Bounded Staleness; it guarantees zero staleness at no extra cost",
+          "Session; it already provides global linearizability for all clients",
+          "Eventual; it is the only level that works across regions"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "consistency-levels",
+    "difficulty-hard"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You deployed a new revision of a Container App and want to send only 10% of production traffic to it for an A/B test while the remaining 90% stays on the previous, stable revision.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "How do you achieve this in Azure Container Apps?",
+        "options": [
+          "Enable multiple active revisions and set traffic weights of 90% to the old revision and 10% to the new revision",
+          "Create a second Container Apps environment and load-balance across the two environments",
+          "Use a deployment slot swap to move 10% of instances to the new build",
+          "Add a KEDA cron scaler that activates the new revision for 10% of each hour"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

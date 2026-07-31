@@ -1,0 +1,29 @@
+{
+  "scenario_description": "You are writing a Python client using the azure-servicebus SDK to send and then receive a message from a queue.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the SDK calls to correctly send and then receive-and-settle a message from a Service Bus queue.",
+        "options": [
+          "receiver.complete_message(msg)",
+          "ServiceBusClient.from_connection_string(conn_str)",
+          "sender.send_messages(ServiceBusMessage(\"payload\"))",
+          "client.get_queue_sender(queue_name)",
+          "client.get_queue_receiver(queue_name)"
+        ],
+        "correct_order": [
+          1,
+          3,
+          2,
+          4,
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "service-bus",
+    "difficulty-easy"
+  ]
+}

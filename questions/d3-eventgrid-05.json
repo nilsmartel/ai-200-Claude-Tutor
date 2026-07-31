@@ -1,0 +1,29 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which of the following are valid push-delivery targets (handlers) for an Event Grid event subscription?",
+        "options": [
+          "Azure Functions",
+          "Logic Apps",
+          "Event Hubs",
+          "Service Bus",
+          "A generic HTTPS Webhook"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "event-grid",
+    "difficulty-easy"
+  ]
+}

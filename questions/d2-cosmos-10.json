@@ -1,0 +1,28 @@
+{
+  "scenario_description": "You are enabling semantic (vector) search on a Cosmos DB for NoSQL container so a RAG app can retrieve documents by embedding similarity.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which steps are required to support vector similarity search in Cosmos DB for NoSQL? (Select all that apply.)",
+        "options": [
+          "Store each document's embedding as an array of floats on the item",
+          "Enable a vector indexing policy on the container",
+          "Query with the VectorDistance() function to rank by similarity",
+          "Switch the account consistency level to Strong before vectors can be indexed"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "vector-search",
+    "indexing",
+    "difficulty-medium"
+  ]
+}

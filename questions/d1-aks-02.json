@@ -1,0 +1,25 @@
+{
+  "scenario_description": "An AKS cluster runs critical system components plus a large batch of fault-tolerant, interruptible AI training jobs. You want to cut compute costs for the batch workload without risking the stability of core cluster services.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the recommended node pool strategy?",
+        "options": [
+          "Keep system components on a system node pool, and run the interruptible batch jobs on a user spot node pool for lower cost",
+          "Run everything, including system components, on a single spot node pool to maximize savings",
+          "Move all workloads to the system node pool and delete the user node pools",
+          "Disable autoscaling and manually pin every pod to on-demand nodes"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "aks",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

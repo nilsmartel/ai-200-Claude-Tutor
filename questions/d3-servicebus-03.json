@@ -1,0 +1,42 @@
+{
+  "scenario_description": "A receiver pulls a message from a Service Bus queue, processes it for 40 seconds, but the same message reappears and is processed a second time by another worker.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the most likely cause of the message being delivered again?",
+        "options": [
+          "The message lock expired before the receiver called complete_message(), so the lock was released and the message became available again",
+          "Service Bus always delivers every message at least twice for durability",
+          "The dead-letter queue re-injected the message into the main queue",
+          "Prefetch duplicated the message across both workers"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of the correct Service Bus receive-and-settle flow for a single message.",
+        "options": [
+          "Receiver processes the message payload",
+          "Receiver locks the message (PeekLock) on receive",
+          "Receiver calls complete_message() to remove it from the queue",
+          "Service Bus delivers the message to the receiver"
+        ],
+        "correct_order": [
+          3,
+          1,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "service-bus",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

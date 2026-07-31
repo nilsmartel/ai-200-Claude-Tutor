@@ -1,0 +1,27 @@
+{
+  "scenario_description": "You are designing a Cosmos DB for NoSQL container that will store millions of document chunks for a RAG knowledge base. You must choose a partition key that keeps throughput and storage evenly distributed as the data grows.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which characteristics make for a good Cosmos DB partition key choice? (Select all that apply.)",
+        "options": [
+          "High cardinality (many distinct values)",
+          "Distributes requests and storage evenly across logical partitions",
+          "A single constant value shared by every document so all data lives together",
+          "Co-locates items that are frequently queried together"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

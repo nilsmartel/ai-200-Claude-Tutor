@@ -1,0 +1,43 @@
+{
+  "scenario_description": "You host a container image from ACR on App Service and want new image pushes to roll out automatically, then be released to users via a slot swap.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "To make App Service automatically pull and run a new image whenever it is pushed to ACR, what should you configure?",
+        "options": [
+          "Enable Continuous Deployment on the App Service, which registers a webhook on the registry",
+          "Manually restart the App Service after every push",
+          "Set the eviction policy on the registry to allkeys-lru",
+          "Add a KEDA scale rule pointing at the registry"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of a blue/green release using a staging deployment slot.",
+        "options": [
+          "Deploy the new image to the staging slot",
+          "Warm up and validate the app running in the staging slot",
+          "Swap the staging slot into production",
+          "If a problem appears, swap back to restore the previous version"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "app-service",
+    "acr",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

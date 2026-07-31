@@ -1,0 +1,28 @@
+{
+  "scenario_description": "You are designing the documents table for a RAG system on Azure Database for PostgreSQL. Alongside the vector(1536) embedding column, you add columns such as source, category, and created_at.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Why add these metadata columns next to the embedding? Select all that apply.",
+        "options": [
+          "They let you filter first (e.g. WHERE category = 'policy') and then rank the narrowed set by vector similarity",
+          "They let you return source and timestamp attribution alongside the retrieved chunks",
+          "They enable combining lexical/attribute filters with semantic ranking in a single query",
+          "They automatically reduce the required embedding dimension from 1536 to 768",
+          "They cause pgvector to build the HNSW index automatically without a CREATE INDEX statement"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "rag",
+    "difficulty-medium"
+  ]
+}

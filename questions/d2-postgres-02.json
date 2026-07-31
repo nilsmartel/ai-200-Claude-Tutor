@@ -1,0 +1,25 @@
+{
+  "scenario_description": "Your RAG API opens a fresh PostgreSQL connection on every incoming HTTP request. Under load, latency spikes and the server hits its max_connections limit as thousands of short-lived connections pile up.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the most appropriate way to reduce per-request connection latency and stay within the server's connection limit?",
+        "options": [
+          "Put a connection pooler such as PgBouncer (or enable the Azure built-in pooling) in front of the database and reuse pooled connections",
+          "Switch every query from asyncpg to psycopg2 to make connections cheaper",
+          "Set sslmode=disable so the TLS handshake is skipped on each connection",
+          "Increase the vector column dimension so fewer queries are needed"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "postgresql",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

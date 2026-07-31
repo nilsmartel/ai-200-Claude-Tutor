@@ -1,0 +1,30 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the five Cosmos DB consistency levels from weakest to strongest.",
+        "options": [
+          "Session",
+          "Eventual",
+          "Strong",
+          "Consistent Prefix",
+          "Bounded Staleness"
+        ],
+        "correct_order": [
+          1,
+          3,
+          0,
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "consistency-levels",
+    "difficulty-medium"
+  ]
+}

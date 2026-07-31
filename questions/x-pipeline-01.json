@@ -1,0 +1,34 @@
+{
+  "scenario_description": "An event-driven ingestion pipeline enriches documents with embeddings. When a file lands in Blob Storage, an orchestrating Azure Function runs, new items are picked up from the Cosmos DB change feed, embeddings are generated, vectors are persisted, and downstream consumers are notified.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the stages of this event-driven AI pipeline from the initial trigger to notifying downstream consumers.",
+        "options": [
+          "Generate embeddings for the new content with Azure OpenAI",
+          "A blob upload event triggers the pipeline",
+          "Publish a completion event to Event Grid to notify downstream consumers",
+          "The Azure Function orchestrator starts",
+          "The Cosmos DB change feed detects the newly written items",
+          "Store the embedding vector back in Cosmos DB"
+        ],
+        "correct_order": [
+          1,
+          3,
+          4,
+          0,
+          5,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "azure-functions",
+    "cosmos-db",
+    "event-grid",
+    "change-feed",
+    "difficulty-medium"
+  ]
+}

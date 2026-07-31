@@ -1,0 +1,24 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "In Azure Container Apps, what is an Environment?",
+        "options": [
+          "The shared boundary for related container apps, providing common networking and centralized logging",
+          "An immutable snapshot of a single container app's configuration and image",
+          "A YAML manifest that defines a Deployment and its Service",
+          "The pay-per-use billing tier for scale-to-zero workloads"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "difficulty-easy"
+  ]
+}

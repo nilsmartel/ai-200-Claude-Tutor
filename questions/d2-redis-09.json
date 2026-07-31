@@ -1,0 +1,28 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "When defining a Redis vector index with FT.CREATE for KNN search over hash documents, which elements must you specify? Select all that apply.",
+        "options": [
+          "The key pattern to index (ON HASH PREFIX ...)",
+          "The vector field's algorithm (FLAT or HNSW)",
+          "The vector's dimension (DIM) and distance metric (DISTANCE_METRIC)",
+          "The instance's maxmemory eviction policy"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "vector-search",
+    "indexing",
+    "difficulty-medium"
+  ]
+}

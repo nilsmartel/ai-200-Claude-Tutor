@@ -1,0 +1,39 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Your application publishes its own domain events by POSTing them to an endpoint you provisioned. Which Event Grid construct are you using?",
+        "options": [
+          "A custom topic",
+          "A system topic",
+          "A Service Bus subscription",
+          "A dead-letter destination"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which statements correctly distinguish Event Grid system topics from custom topics?",
+        "options": [
+          "System topics are built in for Azure services such as Blob Storage, ACR, and resource groups",
+          "Custom topics let you publish your own application-defined event schema",
+          "System topics require you to define and host the event schema yourself",
+          "Custom topics are the only way to react to Azure resource events"
+        ],
+        "correct_answers": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "event-grid",
+    "difficulty-medium"
+  ]
+}

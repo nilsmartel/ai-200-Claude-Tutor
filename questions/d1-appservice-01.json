@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You run a containerized App Service and want to deploy a new image with zero downtime, validate it on production infrastructure, then cut over traffic instantly, keeping the previous version ready for an immediate rollback.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which App Service capability best supports this blue/green release pattern?",
+        "options": [
+          "Deployment slots with a slot swap",
+          "Scaling out to more instances",
+          "Enabling Always On",
+          "Switching to the Consumption hosting plan"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "app-service",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

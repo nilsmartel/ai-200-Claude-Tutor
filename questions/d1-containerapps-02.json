@@ -1,0 +1,27 @@
+{
+  "scenario_description": "Your Container App processes messages from an Azure Service Bus queue. During quiet overnight hours the queue is empty, yet the app keeps a replica running and you are billed for idle compute. You want it to scale to zero when there is no work.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Why is the app failing to scale to zero, and what is the fix?",
+        "options": [
+          "Its minimum replica count is set above 0; set minimum replicas to 0 and add a KEDA Service Bus queue-length scale rule",
+          "KEDA cannot scale on Service Bus; switch the trigger to an HTTP scale rule",
+          "Scale-to-zero requires AKS; migrate the workload to a Kubernetes cluster",
+          "The container image is too large; rebuild a smaller image to allow scaling to zero"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "keda",
+    "autoscaling",
+    "troubleshooting",
+    "difficulty-hard"
+  ]
+}

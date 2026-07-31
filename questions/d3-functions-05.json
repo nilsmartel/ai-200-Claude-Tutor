@@ -1,0 +1,25 @@
+{
+  "scenario_description": "Your team is reviewing how a Function App reads configuration in local development versus production in Azure.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which statement correctly describes configuration handling for Azure Functions?",
+        "options": [
+          "local.settings.json supplies settings for local development only; in Azure the function reads Application Settings",
+          "local.settings.json is deployed to Azure and becomes the production configuration",
+          "Application Settings only work locally and are ignored in Azure",
+          "Secrets must always be hard-coded into local.settings.json and shipped to production"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "azure-functions",
+    "security",
+    "difficulty-easy"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "scenario_description": "A RAG service answers HR-policy questions over Azure Database for PostgreSQL with the pgvector extension. Documents are stored one chunk per row with an embedding column plus metadata columns (category, source, updated_at). The team needs filter-first retrieval and wants to cut cost from repeated identical questions.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which statements about implementing this pgvector RAG retrieval are correct?",
+        "options": [
+          "Filter first with WHERE category = 'policy', then ORDER BY the vector distance and LIMIT to rank the survivors",
+          "The <=> operator computes cosine distance between the query embedding and stored vectors",
+          "An HNSW index on the embedding column improves recall at scale compared with IVFFlat",
+          "The vector(N) column's dimension N must match the embedding model's output dimension (e.g., 1536 for text-embedding-3-small)",
+          "You should store the raw query embedding in each document row so that search can find it",
+          "The <=> operator returns the negative inner product, so lower is always worse"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Telemetry shows p99 latency and cost are dominated by re-embedding and re-answering identical or near-identical user questions. Which single addition most directly reduces both?",
+        "options": [
+          "Add a semantic cache in Azure Managed Redis keyed on the query embedding to short-circuit repeat questions before the LLM call",
+          "Switch the IVFFlat index to HNSW to speed up the vector search",
+          "Add PostgreSQL read replicas to raise consistency",
+          "Increase top-k from 5 to 50 so more context is retrieved"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "pgvector",
+    "redis",
+    "rag",
+    "vector-search",
+    "cost-optimization",
+    "difficulty-hard"
+  ]
+}

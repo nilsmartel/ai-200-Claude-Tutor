@@ -1,0 +1,29 @@
+{
+  "scenario_description": "You are deciding which attributes and measurements to capture on the spans of an AI/RAG pipeline so you can diagnose slowness and cost.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which signals are worth instrumenting on an AI solution's spans and metrics?",
+        "options": [
+          "LLM call duration",
+          "Token counts per request",
+          "Vector search latency",
+          "Cache hit/miss rate",
+          "The user's raw account password"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "opentelemetry",
+    "distributed-tracing",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scenario_description": "One App Configuration store serves dev, staging, and prod. After a bad config change broke prod, you also need a way to return to a known-good state.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "How do you serve different values of the same configuration key per environment from a single App Configuration store?",
+        "options": [
+          "Assign a label (dev/staging/prod) to each key value and select by label filter at load time",
+          "Create a separate Key Vault per environment",
+          "Use one feature flag per environment",
+          "Rely on the key's last-modified timestamp to pick the right value"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which App Configuration feature lets you capture a point-in-time set of key values so you can audit and roll back to it later?",
+        "options": [
+          "Snapshots",
+          "Labels",
+          "Feature flags",
+          "Key Vault references"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "app-configuration",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

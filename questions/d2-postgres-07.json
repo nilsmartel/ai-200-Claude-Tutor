@@ -1,0 +1,31 @@
+{
+  "scenario_description": "A user question arrives at your RAG service backed by Azure OpenAI and pgvector on Azure Database for PostgreSQL.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of the RAG retrieval-and-answer flow as they occur.",
+        "options": [
+          "Run a vector similarity search in pgvector to retrieve the top-k chunks",
+          "Generate an embedding of the user's query with the Azure OpenAI embedding model",
+          "Assemble the prompt from the system message, retrieved context, and the user query",
+          "Call the Azure OpenAI chat model and return its response",
+          "Receive the user's question"
+        ],
+        "correct_order": [
+          4,
+          1,
+          0,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "rag",
+    "azure-openai",
+    "difficulty-medium"
+  ]
+}

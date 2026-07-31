@@ -1,0 +1,29 @@
+{
+  "scenario_description": "An event-driven AI pipeline must react whenever a document is written to Cosmos DB: generate an embedding, store the vector, then notify downstream consumers.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the stages of this event-driven ingestion pipeline built on the Cosmos DB change feed.",
+        "options": [
+          "Store the embedding vector back on the item (or in the vector store)",
+          "The change feed detects the newly written document",
+          "Notify downstream consumers via Event Grid or Service Bus",
+          "Generate an embedding for the document with Azure OpenAI"
+        ],
+        "correct_order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "change-feed",
+    "azure-openai",
+    "difficulty-medium"
+  ]
+}

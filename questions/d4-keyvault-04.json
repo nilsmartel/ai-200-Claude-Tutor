@@ -1,0 +1,40 @@
+{
+  "scenario_description": "A Function App must read a secret from Key Vault via an App Setting reference so the value can be rotated without redeploying the app.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which App Setting value is a valid Key Vault reference?",
+        "options": [
+          "@Microsoft.KeyVault(SecretUri=https://myvault.vault.azure.net/secrets/my-secret/)",
+          "@KeyVault(https://myvault.vault.azure.net/secrets/my-secret/)",
+          "${KeyVault:myvault:my-secret}",
+          "@AzureKeyVault(VaultName=myvault;Secret=my-secret)"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "For the Key Vault reference to resolve at runtime, the app's managed identity must be granted which role on the vault?",
+        "options": [
+          "Key Vault Secrets User",
+          "Key Vault Secrets Officer",
+          "Reader",
+          "Key Vault Administrator"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "key-vault",
+    "managed-identity",
+    "security",
+    "difficulty-medium"
+  ]
+}

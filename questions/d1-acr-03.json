@@ -1,0 +1,25 @@
+{
+  "scenario_description": "A team always deploys their image using the :latest tag. After a bad build was pushed, they could not tell which image version was actually running in production and had no clean way to roll back.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the best tagging strategy to avoid this problem?",
+        "options": [
+          "Tag each build with an immutable, unique version (for example semantic versioning like 1.4.2) and deploy that specific tag",
+          "Keep using :latest but pull more frequently so the cache stays fresh",
+          "Enable geo-replication so an older copy of the image survives in another region",
+          "Turn on the registry admin account so rollbacks can be authenticated"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "acr",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

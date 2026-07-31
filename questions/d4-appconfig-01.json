@@ -1,0 +1,41 @@
+{
+  "scenario_description": "Your team keeps environment settings, feature toggles, and a database connection password in one place. A security review flags that a password is sitting in Azure App Configuration in plain text.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the correct way to handle the database password while still managing it alongside the rest of your configuration?",
+        "options": [
+          "Store the password in Key Vault and add an App Configuration key that references the Key Vault secret",
+          "Leave it as a plain App Configuration key but mark it read-only",
+          "Convert the password into an App Configuration feature flag",
+          "Move the password into the app's compiled code"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which items are appropriate to store directly as (non-secret) App Configuration values?",
+        "options": [
+          "A feature flag toggling a beta ranking model",
+          "The maximum retry count for an HTTP client",
+          "A storage account access key",
+          "The Azure OpenAI API key"
+        ],
+        "correct_answers": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "app-configuration",
+    "key-vault",
+    "security",
+    "difficulty-medium"
+  ]
+}

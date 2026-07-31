@@ -1,0 +1,40 @@
+{
+  "scenario_description": "You are designing a pgvector table to store embeddings produced by Azure OpenAI's text-embedding-3-small model.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "text-embedding-3-small produces 1536-dimensional embeddings. How should the embedding column be declared?",
+        "options": [
+          "embedding vector(1536)",
+          "embedding vector(768)",
+          "embedding vector",
+          "embedding float[]"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "What happens if you try to insert a 1536-dimensional embedding into a column declared as vector(768)?",
+        "options": [
+          "The insert is rejected with a dimension-mismatch error",
+          "The vector is silently truncated to 768 dimensions",
+          "The vector is zero-padded and stored",
+          "It succeeds but the row is excluded from the index"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "postgresql",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

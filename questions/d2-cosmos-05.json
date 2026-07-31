@@ -1,0 +1,26 @@
+{
+  "scenario_description": "Your Cosmos DB for NoSQL container stores documents with a large 'rawText' property that you never filter or sort on, only retrieve. Write RU charges are higher than expected.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "By default, how does Cosmos DB for NoSQL handle indexing, and what should you do to lower the write cost here?",
+        "options": [
+          "By default it indexes all paths; exclude the 'rawText' path in the indexing policy so writes stop paying to index it",
+          "By default it indexes nothing; you must add 'rawText' to an include path to reduce cost",
+          "By default only the partition key is indexed; no change is needed",
+          "Indexing policy has no effect on write RU charges; only consistency level does"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "indexing",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

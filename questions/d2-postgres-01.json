@@ -1,0 +1,24 @@
+{
+  "scenario_description": "Your Python service uses psycopg2 to connect to an Azure Database for PostgreSQL flexible server. Connections are being rejected and the logs mention that an encrypted connection is required.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which value should you set for the connection's SSL mode so the client establishes the encrypted connection Azure requires?",
+        "options": [
+          "sslmode=require",
+          "sslmode=disable",
+          "sslmode=prefer",
+          "sslmode=allow"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "postgresql",
+    "difficulty-easy"
+  ]
+}

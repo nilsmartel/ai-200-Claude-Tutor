@@ -1,0 +1,55 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "In the Cosmos DB change feed processor, what is the role of the lease container?",
+        "options": [
+          "It tracks each worker's processing position (checkpoint) across partition ranges so processing can resume and be distributed",
+          "It stores a cached copy of every changed document for downstream readers",
+          "It holds the vector index used for similarity search",
+          "It buffers throttled (429) writes until throughput frees up"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "How does the change feed processor scale out to handle higher change volume?",
+        "options": [
+          "Add more worker instances; the partition key ranges are distributed among them, each taking a share",
+          "Increase the consistency level to Strong so changes are delivered faster",
+          "Delete the lease container so all workers reprocess every change in parallel",
+          "Switch the container's indexing policy to none so the feed emits more changes"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which statements about the Cosmos DB change feed processor are true? (Select all that apply.)",
+        "options": [
+          "It streams new and updated documents in near-real-time",
+          "The lease container tracks the processing position for each worker",
+          "Adding worker instances distributes partition ranges to scale processing",
+          "It requires the account to be set to Eventual consistency to emit changes"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "change-feed",
+    "difficulty-medium"
+  ]
+}

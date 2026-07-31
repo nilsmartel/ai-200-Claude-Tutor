@@ -1,0 +1,26 @@
+{
+  "scenario_description": "An AI team wants to run an event-driven inference service. They need scale-to-zero during idle periods, a managed PaaS experience with minimal operational overhead, and they explicitly do not need custom Kubernetes operators, direct node access, or fine-grained control of the cluster networking.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which hosting option best fits these requirements?",
+        "options": [
+          "Azure Container Apps",
+          "Azure Kubernetes Service (AKS)",
+          "Azure Virtual Machine Scale Sets running Docker",
+          "Azure App Service on a Dedicated plan"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "aks",
+    "cost-optimization",
+    "difficulty-hard"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scenario_description": "Your pgvector similarity search is slow at scale. The embeddings table has grown to tens of millions of rows and keeps growing, queries are frequent, and stakeholders care most about recall quality on approximate nearest-neighbor search.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which pgvector index type is the best fit for high recall on a large, continuously growing table?",
+        "options": [
+          "HNSW",
+          "IVFFlat",
+          "A B-tree index on the embedding column",
+          "A GIN index on the embedding column"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which statements about the IVFFlat index in pgvector are correct? Select all that apply.",
+        "options": [
+          "It performs approximate nearest-neighbor search rather than exact search",
+          "It should be built after data is loaded and benefits from running ANALYZE",
+          "Its recall/speed tradeoff is controlled by tuning the lists parameter",
+          "It always returns exact, 100%-recall results regardless of configuration",
+          "It is only supported for L2 distance and cannot be used with cosine distance"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "indexing",
+    "vector-search",
+    "difficulty-hard"
+  ]
+}

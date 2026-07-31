@@ -1,0 +1,40 @@
+{
+  "scenario_description": "Your AI service needs to store a third-party API key, an RSA key used to wrap data, and a TLS certificate for its custom domain. You are deciding which Key Vault object type fits each artifact.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which Key Vault object type should hold the third-party API key (an opaque string your app reads back verbatim)?",
+        "options": [
+          "Secret",
+          "Key",
+          "Certificate",
+          "Managed HSM-backed key"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Your team is moving Key Vault access off of access policies. Which statements about Key Vault RBAC are correct?",
+        "options": [
+          "The Key Vault Secrets Officer role can create and manage secret values",
+          "The Key Vault Secrets User role can read secret values",
+          "Access policies are Microsoft's recommended model over RBAC",
+          "The Contributor role on the vault automatically grants permission to read secret values"
+        ],
+        "correct_answers": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "key-vault",
+    "security",
+    "difficulty-easy"
+  ]
+}

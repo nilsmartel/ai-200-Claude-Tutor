@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You are sizing storage for a pgvector table that will hold roughly 10 million rows, each with a text-embedding-3-small (1536-dimension) vector stored as 4-byte floats.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Approximately how much raw storage do the embedding vectors alone consume (ignoring index, row, and metadata overhead)?",
+        "options": [
+          "About 60 GB (~6 KB per row x 10 million rows)",
+          "About 6 GB (~600 bytes per row x 10 million rows)",
+          "About 600 MB (~60 bytes per row x 10 million rows)",
+          "About 15 GB (1536 bytes per row x 10 million rows)"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "cost-optimization",
+    "difficulty-hard"
+  ]
+}

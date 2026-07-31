@@ -1,0 +1,26 @@
+{
+  "scenario_description": "A customer-facing HTTP API built on Azure Functions is on the Consumption plan. Users complain about slow first responses after periods of inactivity, and the SLA forbids these delays.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is happening, and which hosting change best addresses it while keeping automatic scaling?",
+        "options": [
+          "It is cold start on the Consumption plan; move to the Premium plan (or Flex Consumption) to keep instances warm and eliminate cold starts",
+          "It is a memory leak; move to the Dedicated plan and scale manually",
+          "It is throttling; disable autoscaling entirely",
+          "It is a DNS issue unrelated to the hosting plan"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "azure-functions",
+    "hosting-plans",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

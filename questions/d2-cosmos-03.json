@@ -1,0 +1,26 @@
+{
+  "scenario_description": "A Cosmos DB for NoSQL container that logs every embedding request uses the current date as its partition key. During peak ingestion you see throttling (429s) even though total provisioned throughput looks sufficient across the container.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the most likely cause of the throttling?",
+        "options": [
+          "Using a low-cardinality, time-based key creates a hot partition, so today's writes all hit one logical partition and exhaust its share of RU/s",
+          "Cosmos DB does not support date values as partition keys",
+          "The consistency level is set to Strong, which disables horizontal partitioning",
+          "Vector indexing policies must be disabled before high-volume writes are allowed"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "request-units",
+    "cost-optimization",
+    "difficulty-hard"
+  ]
+}

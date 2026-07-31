@@ -1,0 +1,25 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "In Azure Container Registry, what is the primary purpose of ACR Tasks?",
+        "options": [
+          "Automate container image builds triggered by source code commits or base image updates",
+          "Autoscale the compute that runs your containers based on queue depth",
+          "Replicate the registry's images to additional Azure regions",
+          "Store application secrets so containers can retrieve them at runtime"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "acr",
+    "deployment",
+    "difficulty-easy"
+  ]
+}

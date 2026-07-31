@@ -1,0 +1,45 @@
+{
+  "scenario_description": "An intermittent failure in your AI pipeline shows up as trace messages, and you want to correlate each trace with the exception thrown in the same operation.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which KQL clause correlates the traces table with the exceptions table on the same operation, keeping only rows that appear in both?",
+        "options": [
+          "join kind=inner exceptions on operation_Id",
+          "union exceptions",
+          "join kind=fullouter exceptions on operation_Id",
+          "lookup exceptions on timestamp"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which of these are valid Application Insights / Log Analytics tables you might query while troubleshooting?",
+        "options": [
+          "traces",
+          "exceptions",
+          "customMetrics",
+          "ContainerAppConsoleLogs_CL",
+          "AzureDiagnostics"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "kql",
+    "application-insights",
+    "troubleshooting",
+    "difficulty-hard"
+  ]
+}

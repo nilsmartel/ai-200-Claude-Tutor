@@ -1,0 +1,40 @@
+{
+  "scenario_description": "A subject prefix/suffix filter isn't precise enough; you need Event Grid to filter on nested fields inside the event payload.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which of the following are valid Event Grid ADVANCED filter operators? Select all that apply.",
+        "options": [
+          "StringIn / StringNotIn",
+          "NumberGreaterThan / NumberLessThanOrEquals",
+          "StringBeginsWith / StringEndsWith / StringContains",
+          "RegexMatch using full PCRE regular expressions"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "What does an advanced filter's 'key' reference, compared with a subject filter?",
+        "options": [
+          "A JSON path into the event's fields, such as data.contentType",
+          "Only the event's subject string, same as a subject filter",
+          "The Event Grid topic's resource name",
+          "The event subscription's display name"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "event-grid",
+    "difficulty-hard"
+  ]
+}

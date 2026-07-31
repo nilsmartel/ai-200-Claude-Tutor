@@ -1,0 +1,45 @@
+{
+  "scenario_description": "You are wiring up an event-driven AI enrichment pipeline. New documents are written continuously to a Cosmos DB container and must be embedded, and once an item's embedding is ready, three independent services (a search-index sync, a cache warmer, and an audit logger) each need to react to the same 'embedding-ready' event.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "A Function must run each time new documents land in the Cosmos DB container to generate embeddings. Which trigger is the idiomatic choice?",
+        "options": [
+          "Cosmos DB change feed trigger",
+          "Timer trigger that polls the container every 5 minutes",
+          "HTTP trigger the client calls after each write",
+          "Blob Storage trigger"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "For fanning the 'embedding-ready' event out to the three independent consumers, which statements are correct?",
+        "options": [
+          "Event Grid fan-out delivers a copy of the event to every subscribed handler",
+          "A Service Bus topic with three subscriptions also fans out, giving each subscription its own copy of the message",
+          "A single Service Bus queue would deliver every message to all three services simultaneously",
+          "Event Grid supports a dead-letter destination to a Storage Blob for undeliverable events",
+          "Event Grid guarantees strict ordered delivery using sessions"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "event-grid",
+    "service-bus",
+    "azure-functions",
+    "cosmos-db",
+    "change-feed",
+    "difficulty-hard"
+  ]
+}

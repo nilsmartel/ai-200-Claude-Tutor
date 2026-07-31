@@ -1,0 +1,28 @@
+{
+  "scenario_description": "A containerized App Service needs a database connection string and an API key at runtime. Security policy forbids storing secrets in the image or in plaintext App Settings.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "How should you supply the secrets to the container securely? (Select all that apply.)",
+        "options": [
+          "Store the secrets in Azure Key Vault",
+          "Reference the Key Vault secrets from App Settings using @Microsoft.KeyVault(SecretUri=...) syntax",
+          "Enable a managed identity on the App Service and grant it the Key Vault Secrets User role",
+          "Bake the secrets into the container image as environment variables at build time"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "app-service",
+    "managed-identity",
+    "security",
+    "difficulty-medium"
+  ]
+}

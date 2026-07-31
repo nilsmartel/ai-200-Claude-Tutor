@@ -1,0 +1,29 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Why store metadata columns (source, category, created_at) in the same table as the vector(N) embedding column in a pgvector RAG schema? Select all that apply.",
+        "options": [
+          "They let you filter first (WHERE category = 'policy') before ranking by similarity",
+          "A single query can combine a metadata predicate with ORDER BY embedding <=> $1 LIMIT k",
+          "They are mandatory for the HNSW/IVFFlat index to be built on the vector column",
+          "They let you return provenance/citations alongside each retrieved chunk"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "postgresql",
+    "rag",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

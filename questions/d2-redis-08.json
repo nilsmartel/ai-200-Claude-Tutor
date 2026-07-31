@@ -1,0 +1,40 @@
+{
+  "scenario_description": "You are adding a vector index to Azure Managed Redis for a small, memory-bounded semantic cache of LLM responses.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "For a small dataset that lives entirely in RAM and where exact nearest-neighbour results are acceptable, which vector index algorithm is the reasonable default?",
+        "options": [
+          "FLAT — brute-force, exact search",
+          "HNSW — approximate multi-layer graph",
+          "IVFFlat — inverted-file clustering",
+          "No index; scan with GET"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "The cache grows to millions of vectors and query latency must stay sub-linear even if recall is slightly approximate. Which algorithm do you switch to?",
+        "options": [
+          "HNSW",
+          "FLAT",
+          "Stay on FLAT and add more replicas",
+          "Sorted set (ZADD) ordered by score"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "vector-search",
+    "indexing",
+    "difficulty-medium"
+  ]
+}

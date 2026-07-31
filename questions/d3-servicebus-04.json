@@ -1,0 +1,25 @@
+{
+  "scenario_description": "An order-processing system must guarantee that all events for a single customer's order are handled strictly in the order they were sent, even when multiple competing receivers are running.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which Service Bus feature should you use to guarantee ordered processing of related messages?",
+        "options": [
+          "Sessions, assigning all of an order's messages the same session ID",
+          "Prefetch, to batch the messages together",
+          "Dead-lettering, to hold messages until they can be ordered",
+          "Event Grid subject filters"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "service-bus",
+    "sessions",
+    "difficulty-medium"
+  ]
+}

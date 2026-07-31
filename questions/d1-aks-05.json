@@ -1,0 +1,27 @@
+{
+  "scenario_description": "An AI inference pod on AKS is intermittently terminated. kubectl describe pod shows the last state as Terminated with reason OOMKilled, and it happens under heavy request load when the model holds large tensors in memory.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which actions are appropriate responses to the OOMKilled condition? (Select all that apply.)",
+        "options": [
+          "Raise the container's memory limit in the pod spec to a value the workload actually needs",
+          "Set a realistic memory request so the scheduler places the pod on a node with enough memory",
+          "Reduce the container's memory footprint (for example smaller batch sizes) so it stays under the limit",
+          "Remove all memory requests and limits so Kubernetes never enforces a ceiling"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "aks",
+    "troubleshooting",
+    "difficulty-hard"
+  ]
+}

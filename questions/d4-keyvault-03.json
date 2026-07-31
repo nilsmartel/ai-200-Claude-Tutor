@@ -1,0 +1,40 @@
+{
+  "scenario_description": "An API key stored in Key Vault is nearing its expiry date. You must rotate it with zero downtime and without redeploying the consuming services.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of the zero-downtime secret rotation pattern.",
+        "options": [
+          "Disable the old secret version",
+          "Create a new version of the secret",
+          "Update the dependent services to use the new value"
+        ],
+        "correct_order": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "How do you trigger the rotation function automatically as the secret nears its expiry, rather than polling on a schedule?",
+        "options": [
+          "Set an expiry date on the secret and subscribe an Event Grid handler to Key Vault's near-expiry event",
+          "Enable a Cosmos DB change feed on the vault",
+          "Rely on DefaultAzureCredential to refresh the secret automatically",
+          "Turn on the vault's soft-delete feature"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "key-vault",
+    "secret-rotation",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "A Service Bus topic subscription should only receive messages where the application property priority is 'high'. What is the correct mechanism to achieve this?",
+        "options": [
+          "Apply a SQL-like filter rule on the subscription (e.g. priority = 'high')",
+          "Set a TTL on the topic so low-priority messages expire",
+          "Enable sessions on the subscription",
+          "Configure a dead-letter destination on the topic"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "A high-throughput receiver enables prefetch to improve performance. What is the key tradeoff to keep in mind?",
+        "options": [
+          "Prefetched messages hold their locks; if processing is slow the locks can expire before those messages are settled",
+          "Prefetch disables the dead-letter queue for the entity",
+          "Prefetch converts the queue into a pub/sub topic",
+          "Prefetch guarantees strictly ordered delivery without sessions"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "service-bus",
+    "difficulty-hard"
+  ]
+}

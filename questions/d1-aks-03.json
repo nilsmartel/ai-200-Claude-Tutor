@@ -1,0 +1,28 @@
+{
+  "scenario_description": "A newly deployed pod on AKS is stuck in ImagePullBackOff. You need to diagnose why the kubelet cannot pull the image.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the troubleshooting steps for an ImagePullBackOff, from first observation to resolution.",
+        "options": [
+          "Run kubectl describe pod to read the Events and the exact pull error message",
+          "Confirm whether the error is an authentication failure or a wrong image name/tag",
+          "Attach the AcrPull role to the cluster's managed identity or correct the image reference",
+          "Verify the pod now starts and reaches the Running state"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "aks",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

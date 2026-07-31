@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You generate embeddings with Azure OpenAI's text-embedding-3-small model and try to INSERT them into a pgvector column, but every insert fails with a dimension mismatch error.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "text-embedding-3-small returns 1536-dimensional embeddings. How must the embedding column be declared for the inserts to succeed?",
+        "options": [
+          "embedding vector(1536)",
+          "embedding vector(768)",
+          "embedding float[]",
+          "embedding vector(3072)"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

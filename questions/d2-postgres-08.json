@@ -1,0 +1,26 @@
+{
+  "scenario_description": "Pure vector search on your pgvector store misses documents when users search with exact product codes and rare keywords, but keyword-only search misses semantically related phrasing. You want to combine both signals.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which approach implements hybrid retrieval that blends semantic and lexical relevance in PostgreSQL?",
+        "options": [
+          "Combine the vector distance operator with a full-text lexical score from ts_rank to rank results on both signals",
+          "Drop the vector column and rely solely on ts_rank for all queries",
+          "Increase the IVFFlat lists parameter until keyword matches appear",
+          "Switch the distance operator from <=> to <#> so keywords are matched"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "pgvector",
+    "rag",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

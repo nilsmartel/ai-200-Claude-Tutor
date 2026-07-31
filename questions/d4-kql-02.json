@@ -1,0 +1,26 @@
+{
+  "scenario_description": "You emit a custom metric named 'token_usage' from your LLM service and want the average and maximum token usage in 15-minute buckets.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which KQL query produces the average and maximum token usage over 15-minute intervals?",
+        "options": [
+          "customMetrics | where name == \"token_usage\" | summarize avg(value), max(value) by bin(timestamp, 15m)",
+          "requests | where name == \"token_usage\" | summarize avg(value), max(value) by bin(timestamp, 15m)",
+          "customMetrics | where name == \"token_usage\" | project avg(value), max(value)",
+          "customMetrics | where name == \"token_usage\" | order by value desc | take 15"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "kql",
+    "application-insights",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

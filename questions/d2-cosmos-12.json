@@ -1,0 +1,30 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of a RAG retrieval flow that uses Azure OpenAI for embeddings and Cosmos DB for NoSQL as the vector store.",
+        "options": [
+          "Run a VectorDistance() query against Cosmos DB to retrieve the top-k similar chunks",
+          "The user query arrives",
+          "Assemble the prompt from the system message, retrieved context, and user query, then call the chat model",
+          "Generate an embedding of the user query with an Azure OpenAI embedding model"
+        ],
+        "correct_order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "azure-openai",
+    "rag",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

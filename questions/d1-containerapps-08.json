@@ -1,0 +1,44 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "KEDA lets Azure Container Apps scale on many event sources. Which of the following are valid KEDA scale triggers? Select all that apply.",
+        "options": [
+          "Azure Service Bus queue/topic message count",
+          "HTTP concurrent request volume",
+          "A cron schedule (time-based windows)",
+          "CPU or memory utilization",
+          "The container image's tag string"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which of these scale triggers can NOT bring a Container App down to zero replicas?",
+        "options": [
+          "CPU or memory utilization",
+          "Service Bus queue length",
+          "HTTP request volume",
+          "A cron schedule that scales up only during business hours"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "keda",
+    "autoscaling",
+    "difficulty-medium"
+  ]
+}

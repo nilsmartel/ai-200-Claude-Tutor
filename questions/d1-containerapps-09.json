@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You need to expose a Container App at api.contoso.com over HTTPS instead of the default generated *.azurecontainerapps.io hostname.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What must you do to serve the app on the custom domain api.contoso.com with TLS?",
+        "options": [
+          "Add the custom domain, prove ownership via a DNS record (CNAME + TXT/asuid validation), and bind a TLS certificate",
+          "Nothing — enabling external ingress automatically serves any custom domain",
+          "Switch the app to internal ingress so it can accept the custom hostname",
+          "Custom domains aren't supported on Container Apps; migrate to AKS"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "In Cosmos DB for NoSQL, what is the purpose of the VectorDistance() function in a query?",
+        "options": [
+          "It computes the similarity/distance (e.g. cosine, dot product, or Euclidean) between two embedding vectors so you can rank documents by semantic closeness",
+          "It generates the embedding vector for a document's text at query time",
+          "It compresses stored vectors to reduce RU cost",
+          "It validates that two vectors have the same number of dimensions and returns a boolean"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which similarity/distance metrics can VectorDistance() compute for embedding vectors in Cosmos DB for NoSQL? (Select all that apply.)",
+        "options": [
+          "Cosine",
+          "Dot product",
+          "Euclidean",
+          "Levenshtein edit distance"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

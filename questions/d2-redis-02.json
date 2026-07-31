@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You run Azure Managed Redis purely as a cache in front of a slow backend. All keys are cacheable and safe to drop, and you never want writes to be rejected when memory fills up; the least-recently-used entries should simply be discarded to make room.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which maxmemory eviction policy best fits this pure-cache workload?",
+        "options": [
+          "allkeys-lru",
+          "volatile-lru",
+          "noeviction",
+          "allkeys-random"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "cost-optimization",
+    "difficulty-medium"
+  ]
+}

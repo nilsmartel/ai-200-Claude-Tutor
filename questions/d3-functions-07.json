@@ -1,0 +1,25 @@
+{
+  "scenario_description": "You are building a serverless REST endpoint with the Python v2 programming model that returns an item by id, e.g. GET /api/items/42.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which decorator correctly defines this route on the FunctionApp instance?",
+        "options": [
+          "@app.route(route=\"items/{id}\", methods=[\"GET\"])",
+          "@app.timer_trigger(schedule=\"items/{id}\")",
+          "@app.blob_trigger(path=\"items/{id}\")",
+          "@app.service_bus_queue_trigger(queue_name=\"items\")"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "azure-functions",
+    "triggers-bindings",
+    "difficulty-medium"
+  ]
+}

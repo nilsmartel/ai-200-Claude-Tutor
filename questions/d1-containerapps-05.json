@@ -1,0 +1,25 @@
+{
+  "scenario_description": "A Container App is a backend API that should only be reachable by other apps inside the same Container Apps environment, never from the public internet.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "How should you configure ingress for this app?",
+        "options": [
+          "Set ingress to internal-only so the app gets an environment-internal endpoint and no public FQDN",
+          "Set ingress to external and rely on a network security group to block the internet",
+          "Disable ingress entirely so the app cannot receive any traffic",
+          "Set ingress to external and split 0% of traffic to the public endpoint"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "security",
+    "difficulty-medium"
+  ]
+}

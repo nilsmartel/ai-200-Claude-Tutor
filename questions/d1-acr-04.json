@@ -1,0 +1,29 @@
+{
+  "scenario_description": "You are wiring up continuous deployment so that pushing a new image to Azure Container Registry automatically updates a containerized App Service.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the steps of the ACR-webhook continuous-deployment flow, from source change to the app running the new image.",
+        "options": [
+          "ACR fires a webhook to the App Service deployment endpoint",
+          "A code commit triggers an ACR Task to build the image",
+          "App Service pulls the new image and restarts the container",
+          "The newly built image is pushed to the registry"
+        ],
+        "correct_order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "acr",
+    "app-service",
+    "deployment",
+    "difficulty-medium"
+  ]
+}

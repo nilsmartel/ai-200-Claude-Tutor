@@ -1,0 +1,36 @@
+{
+  "scenario_description": "You are implementing a Retrieval-Augmented Generation (RAG) endpoint on Azure. A user question comes in over HTTP and your service must ground the answer in your own document corpus stored in a vector database before responding.",
+  "questions": [
+    {
+      "OrderingTask": {
+        "question_text": "Order the stages of the RAG request flow from the moment the user's question arrives to the moment the answer is returned.",
+        "options": [
+          "Assemble the prompt from system instructions, the retrieved context, and the user query",
+          "The user query arrives at the API",
+          "Call the Azure OpenAI chat completion model with the assembled prompt",
+          "Generate an embedding of the query using an Azure OpenAI embedding model",
+          "Return the generated response to the user",
+          "Run a vector similarity search against the document store",
+          "Retrieve the top-k chunks together with their metadata"
+        ],
+        "correct_order": [
+          1,
+          3,
+          5,
+          6,
+          0,
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "cross-cutting",
+    "azure-openai",
+    "cosmos-db",
+    "rag",
+    "vector-search",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scenario_description": "A pod on AKS repeatedly starts and then exits, cycling into CrashLoopBackOff. The image pulls fine, so it is not a registry issue.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "What is the most useful first diagnostic step to find why the container keeps crashing?",
+        "options": [
+          "Run kubectl logs on the pod (using --previous to read the crashed container's output) to see the application error",
+          "Delete and recreate the AKS cluster to clear the state",
+          "Increase the node pool size so more nodes are available",
+          "Switch the pod's image tag to :latest so it pulls a newer build"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "aks",
+    "troubleshooting",
+    "difficulty-medium"
+  ]
+}

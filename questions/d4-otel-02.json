@@ -1,0 +1,26 @@
+{
+  "scenario_description": "You instrumented a Python RAG service with OpenTelemetry and now need the traces, metrics, and logs to show up in Application Insights.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which package do you use to export OpenTelemetry telemetry to Application Insights on Azure?",
+        "options": [
+          "azure-monitor-opentelemetry",
+          "azure-monitor-query",
+          "opentelemetry-exporter-otlp-proto-http",
+          "applicationinsights (classic SDK)"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-4-secure",
+    "opentelemetry",
+    "application-insights",
+    "distributed-tracing",
+    "difficulty-medium"
+  ]
+}

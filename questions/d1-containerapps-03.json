@@ -1,0 +1,28 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which of the following are valid event sources that KEDA can use to autoscale an Azure Container App? (Select all that apply.)",
+        "options": [
+          "Azure Service Bus queue depth",
+          "Incoming HTTP request volume",
+          "A cron schedule",
+          "The number of lines in the Dockerfile"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-1-containers",
+    "container-apps",
+    "keda",
+    "autoscaling",
+    "difficulty-medium"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "scenario_description": "You only want an event subscription to fire for blob-created events on files under the /images/ path that end in .png.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which Event Grid subscription filter capabilities let you express this?",
+        "options": [
+          "Filter by event type (e.g. Microsoft.Storage.BlobCreated)",
+          "Filter by subject prefix (e.g. /blobServices/default/containers/.../images/)",
+          "Filter by subject suffix (e.g. .png)",
+          "Advanced filters on fields in the event data JSON"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "event-grid",
+    "difficulty-medium"
+  ]
+}

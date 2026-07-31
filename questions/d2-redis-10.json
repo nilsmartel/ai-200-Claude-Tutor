@@ -1,0 +1,56 @@
+{
+  "scenario_description": "You have a Redis vector index built with FT.CREATE and need to run a semantic KNN query against it.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which FT.SEARCH command correctly expresses a top-5 KNN search over the @embedding field, passing the query vector as a parameter?",
+        "options": [
+          "FT.SEARCH idx \"(*)=>[KNN 5 @embedding $vec AS score]\" PARAMS 2 vec <blob> SORTBY score DIALECT 2",
+          "FT.SEARCH idx \"KNN 5 @embedding $vec\" LIMIT 0 5",
+          "FT.SEARCH idx \"@embedding:[KNN 5 $vec]\" ORDER BY score",
+          "FT.KNN idx 5 @embedding $vec RETURN score"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "You want the same KNN search but restricted to documents whose tag field category = \"docs\" (a pre-filter). Where does that filter go?",
+        "options": [
+          "Inside the parentheses before the '=>': (@category:{docs})=>[KNN 5 @embedding $vec AS score]",
+          "As a trailing FILTER argument after the KNN clause",
+          "It can't be combined — filter in application code after the KNN results return",
+          "As a WHERE clause appended to the FT.SEARCH command"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which statements about a Redis FT.SEARCH KNN query are correct? Select all that apply.",
+        "options": [
+          "The query vector is supplied via PARAMS as a binary blob referenced by name",
+          "DIALECT 2 (or later) must be set for the vector-query syntax to parse",
+          "SORTBY the AS-aliased score orders results by distance, nearest first",
+          "The distance metric (COSINE/L2/IP) is chosen in the query, overriding the index"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "vector-search",
+    "indexing",
+    "difficulty-hard"
+  ]
+}

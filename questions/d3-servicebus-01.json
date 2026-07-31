@@ -1,0 +1,40 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "Which Azure Service Bus entity provides point-to-point delivery where a single message is consumed by exactly one receiver?",
+        "options": [
+          "Queue",
+          "Topic",
+          "Subscription",
+          "Event Grid system topic"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "You need one published order-event to be delivered independently to a billing service, an analytics service, and an audit service. Which statements about using a Service Bus topic are correct?",
+        "options": [
+          "Each subscription receives its own copy of every message sent to the topic",
+          "A topic is pub/sub: one sender fans out to many subscriptions",
+          "All subscribers compete for the same single copy of each message",
+          "Each subscription can apply its own SQL-like filter so it only receives matching messages"
+        ],
+        "correct_answers": [
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "service-bus",
+    "difficulty-easy"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scenario_description": "You must choose between Event Grid and Service Bus for two different integration needs in your AI platform.",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "You need to react to Azure Blob Storage 'blob created' events to kick off an embedding pipeline, fanning out to several independent handlers. Which service fits best?",
+        "options": [
+          "Event Grid",
+          "Service Bus queue",
+          "Service Bus sessions",
+          "Azure Managed Redis pub/sub"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "You need guaranteed, strictly ordered delivery of related work items with at-least-once processing and dead-lettering of poison messages. Which service fits best?",
+        "options": [
+          "Service Bus (queue with sessions)",
+          "Event Grid custom topic",
+          "Event Grid system topic",
+          "Event Hubs capture"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-3-connect",
+    "event-grid",
+    "service-bus",
+    "difficulty-hard"
+  ]
+}

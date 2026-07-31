@@ -1,0 +1,24 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "You want to cache a value in Azure Managed Redis so that it is automatically removed after 5 minutes. Which command sets the key with that time-to-live?",
+        "options": [
+          "SET key value EX 300",
+          "SET key value EX 5",
+          "SETEX key value 300",
+          "SET key value TTL 300"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "redis",
+    "difficulty-easy"
+  ]
+}

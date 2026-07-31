@@ -1,0 +1,38 @@
+{
+  "scenario_description": "",
+  "questions": [
+    {
+      "MultipleChoice": {
+        "question_text": "When connecting to Azure Cosmos DB for NoSQL with the SDK, which object is the top-level entry point you construct first before obtaining a database and container?",
+        "options": [
+          "ContainerProxy",
+          "CosmosClient",
+          "DatabaseProxy",
+          "PartitionKeyBuilder"
+        ],
+        "correct_answers": [
+          1
+        ]
+      }
+    },
+    {
+      "MultipleChoice": {
+        "question_text": "Which SQL-style query correctly selects the id and embedding fields for documents whose category is 'docs' from a Cosmos DB for NoSQL container?",
+        "options": [
+          "SELECT c.id, c.embedding FROM c WHERE c.category = 'docs'",
+          "GET id, embedding FROM container WHERE category == 'docs'",
+          "FIND { category: 'docs' } RETURN id, embedding",
+          "MATCH (c) WHERE c.category = 'docs' RETURN c.id, c.embedding"
+        ],
+        "correct_answers": [
+          0
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "domain-2-data",
+    "cosmos-db",
+    "difficulty-easy"
+  ]
+}
