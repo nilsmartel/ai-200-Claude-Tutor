@@ -1,4 +1,4 @@
-# AI 200 Course Tutor
+# Examen Mentor AI 200
 
 This repo is set up with claude teacher personality to coach you through the ai 200 examen microsoft provides.
 
